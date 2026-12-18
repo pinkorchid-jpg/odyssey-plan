@@ -213,21 +213,21 @@
   <main class="flex-1 flex flex-col">
 
     <!-- ================= 1. LANDING VIEW ================= -->
-    <section id="landing-view" class="flex-1 flex items-center justify-center px-6 py-16 fade-in">
-      <div class="max-w-2xl w-full text-center">
+    <section id="landing-view" class="flex-1 flex items-center justify-center px-5 sm:px-6 py-12 sm:py-20 fade-in">
+      <div class="max-w-3xl w-full text-center">
         <!-- Editorial Badge -->
-        <div class="inline-flex items-center gap-3 mb-8 px-4 py-1.5 rounded-full bg-softYellow/60 border border-java/10">
+        <div class="inline-flex items-center gap-3 mb-6 sm:mb-8 px-4 py-1.5 rounded-full bg-softYellow/60 border border-java/10">
           <span class="w-2 h-2 rounded-full bg-cerulean"></span>
           <span class="w-2 h-2 rounded-full bg-soil"></span>
           <span class="w-2 h-2 rounded-full bg-java"></span>
           <span class="font-serif text-xs tracking-widest uppercase text-java/80">5-Year Life Atlas</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-semibold text-java tracking-tight leading-snug mb-5">
+        <h1 class="text-3xl sm:text-5xl font-semibold text-java tracking-tight leading-snug sm:leading-tight mb-5">
           5 ปีข้างหน้า<br class="hidden sm:block" />ไม่จำเป็นต้องมีแค่ทางเดียว
         </h1>
 
-        <p class="text-base sm:text-lg text-muted leading-relaxed font-light max-w-xl mx-auto mb-12">
+        <p class="text-base sm:text-lg text-muted leading-relaxed font-light max-w-xl mx-auto mb-9 sm:mb-10">
           ลองร่าง <span class="font-medium text-java">3 เส้นทางคู่ขนาน</span> เพื่อเห็นภาพชีวิตในอีก 5 ปีข้างหน้าให้ชัดเจนขึ้น โดยไม่ปิดโอกาสตัวเองตั้งแต่วันนี้
         </p>
 
@@ -241,8 +241,32 @@
           </button>
         </div>
 
+        <!-- How it works: 3 steps -->
+        <div class="mt-14 sm:mt-20">
+          <p class="font-serif text-xs tracking-widest uppercase text-muted mb-5 sm:mb-6">วิธีทำงาน 3 ขั้นตอน</p>
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-left">
+            <li class="relative surface-card p-5 rounded-2xl bg-surface border border-border/90">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ceruleanLight text-ceruleanDeep border border-cerulean/40 font-serif text-xs font-semibold mb-3">1</span>
+              <p class="text-sm font-medium text-java">ร่าง 3 เส้นทาง</p>
+              <p class="text-xs sm:text-[13px] text-muted mt-1.5 font-light leading-relaxed">ตอบคำถามสั้น ๆ ทีละแผน โดยมีตัวช่วยเริ่มต้นให้ไม่ต้องเจอหน้ากระดาษว่าง</p>
+              <span aria-hidden="true" class="hidden sm:flex absolute top-1/2 -right-6 w-6 -translate-y-1/2 justify-center text-muted/70 text-sm">→</span>
+            </li>
+            <li class="relative surface-card p-5 rounded-2xl bg-surface border border-border/90">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-soilLight text-soil border border-soil/20 font-serif text-xs font-semibold mb-3">2</span>
+              <p class="text-sm font-medium text-java">ให้ AI ช่วยขยายและวิเคราะห์จุดเสี่ยง</p>
+              <p class="text-xs sm:text-[13px] text-muted mt-1.5 font-light leading-relaxed">ขยายความแผนที่เขียนไว้ พร้อมชี้สมมติฐานที่เสี่ยงที่สุดและสัญญาณที่ควรเปลี่ยนแผน</p>
+              <span aria-hidden="true" class="hidden sm:flex absolute top-1/2 -right-6 w-6 -translate-y-1/2 justify-center text-muted/70 text-sm">→</span>
+            </li>
+            <li class="relative surface-card p-5 rounded-2xl bg-surface border border-border/90">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-javaLight text-java border border-java/20 font-serif text-xs font-semibold mb-3">3</span>
+              <p class="text-sm font-medium text-java">ได้แผนผังชีวิต + พรอมต์ไปวางแผนต่อ</p>
+              <p class="text-xs sm:text-[13px] text-muted mt-1.5 font-light leading-relaxed">ดูแผนผังเส้นทาง 5 ปีแบบโต้ตอบ และคัดลอกพรอมต์สำเร็จรูปไปคุยต่อกับ AI ได้ทันที</p>
+            </li>
+          </ol>
+        </div>
+
         <!-- 3-Path Palette Preview -->
-        <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-left">
           <div class="surface-card p-5 rounded-2xl bg-surface border border-border/90 border-t-4 border-t-cerulean">
             <div class="flex items-center justify-between mb-3">
               <span class="font-serif text-xs tracking-widest text-ceruleanDeep uppercase">Plan A</span>
@@ -268,6 +292,12 @@
             <p class="text-xs text-muted mt-1 font-light">เส้นทาง Wildcard ที่น่าค้นหา</p>
           </div>
         </div>
+
+        <!-- Privacy note -->
+        <p class="mt-12 sm:mt-16 text-xs text-muted font-light leading-relaxed max-w-md mx-auto">
+          เพื่อความเป็นส่วนตัว แนะนำให้หลีกเลี่ยงการกรอกข้อมูลส่วนตัวที่ละเอียดอ่อน
+          เนื่องจากเมื่อกดใช้ฟีเจอร์ AI ข้อความในแผนจะถูกส่งไปประมวลผลผ่าน API
+        </p>
       </div>
     </section>
 
@@ -697,43 +727,43 @@
 
     const SAMPLE_PLANS = [
       {
-        title: 'เส้นทางสายข้อมูลและนโยบาย (Gov-Tech & Trade)',
-        summary: 'เดินสายทุนการศึกษา/ภาครัฐ กลับมาใช้ Data และ AI ขับเคลื่อนการค้าระหว่างประเทศอย่างมั่นคง',
-        routine: 'ทำงานไฮบริด ประชุมนโยบายกับทีมเทคนิค วิเคราะห์ข้อมูลด้วย SQL/Python และตีแบดมินตันช่วงเย็น',
-        year1: 'จบสหกิจ/งานวิจัยหลัก และเตรียมตัวสอบชิงทุนหรือสายงานวิเคราะห์ข้อมูลภาครัฐ',
-        year3: 'เรียนต่อหรือเก็บประสบการณ์เฉพาะทางด้าน Data Governance และระบบวิเคราะห์ตลาด',
-        year5: 'เป็นกำลังหลักด้านข้อมูลในหน่วยงานที่วางระบบดิจิทัลให้เกิดผลจริง',
-        questions: 'วัฒนธรรมการทำงานภาครัฐมีความคล่องตัวพอให้เติบโตได้ในระยะยาวไหม?',
-        gain: 'ความมั่นคงสูง, เครือข่ายระดับนโยบาย, สวัสดิการและสมดุลชีวิตชัดเจน',
-        cost: 'ขั้นตอนอนุมัติอาจช้ากว่าเอกชน, มีเงื่อนไขผูกพันหรือระยะเวลาตามระบบ',
-        nextStep: 'สรุปรายการคุณสมบัติที่ต้องเตรียมและนัดคุยกับรุ่นพี่หรือผู้มีประสบการณ์ 1 คนใน 14 วัน',
-        love: 8, confidence: 8, resources: 9
+        title: 'Senior UX/UI Designer ในบริษัทเทค',
+        summary: 'ต่อยอดจากสายงานดีไซน์ที่ทำอยู่ มุ่งเติบโตสู่ตำแหน่ง Design Lead ภายใน 5 ปี',
+        routine: 'ทำงานไฮบริดกับทีมโปรดักต์และวิศวกร เช้าทำงานออกแบบเชิงลึก บ่ายประชุมรีวิวงานและให้คำแนะนำน้องในทีม เย็นออกกำลังกาย',
+        year1: 'เป็นเจ้าของงานออกแบบฟีเจอร์หลัก 1 ตัว และเริ่มเป็นพี่เลี้ยงให้ดีไซเนอร์รุ่นน้อง',
+        year3: 'เลื่อนเป็น Principal Designer หรือ Design Lead รุ่นแรกของทีม และวางมาตรฐาน Design System',
+        year5: 'เป็น Head of Design ที่กำหนดทิศทางประสบการณ์ผู้ใช้ของผลิตภัณฑ์ทั้งองค์กร',
+        questions: 'ฉันสนุกกับการนำทีมและบริหารคนมากพอ ๆ กับการลงมือออกแบบเองหรือเปล่า?',
+        gain: 'เติบโตต่อเนื่องในสายที่ถนัด รายได้และตำแหน่งชัดเจน ใช้ทักษะที่สะสมมาได้เต็มที่',
+        cost: 'เวลาลงมือออกแบบเองลดลงเมื่อต้องดูแลคนและประสานงานมากขึ้น และอาจรู้สึกติดกรอบองค์กร',
+        nextStep: 'คุยกับ Design Lead 1 คนเรื่องความคาดหวังของตำแหน่ง แล้วลิสต์ทักษะการนำทีมที่ต้องเสริม 3 ข้อใน 14 วัน',
+        love: 7, confidence: 9, resources: 8
       },
       {
-        title: 'สายโปรดักต์และที่ปรึกษาเอกชน (Product & Data)',
-        summary: 'เข้าสู่ภาคเอกชนในบทบาท Product Owner หรือ Data/Business Analyst ที่ขับเคลื่อนด้วยข้อมูลจริง',
-        routine: 'Work from Anywhere สลับเข้าออฟฟิศ ทำงานร่วมกับทีม UX/UI และวิศวกร รอบ Sprint ชัดเจน',
-        year1: 'รวมพอร์ตโฟลิโอเคสจริงและสมัครตำแหน่ง Junior Product/Data Analyst หรือ MT',
-        year3: 'ดูแลฟีเจอร์หลักของผลิตภัณฑ์และวัดผลลัพธ์ทางธุรกิจได้ด้วยตัวเอง',
-        year5: 'ก้าวสู่ Product Manager หรือ Lead Analytics ที่สร้างผลกระทบให้รายได้องค์กร',
-        questions: 'ระหว่างบทบาท Product Owner กับ Data Analyst บทบาทไหนให้พลังงานเมื่อทำต่อเนื่อง 8 ชม.?',
-        gain: 'เรียนรู้เร็ว, รายได้ปรับตามผลงาน, พอร์ตโฟลิโอแข็งแรงในตลาดงาน',
-        cost: 'แรงกดดันด้าน KPI สูง, ความมั่นคงขึ้นกับสภาวะธุรกิจและโครงสร้างทีม',
-        nextStep: 'คัดเคสงานที่เคยทำ 2 ชิ้นมาเรียบเรียงเป็น Case Study (Problem-Action-Impact) ภายใน 7 วัน',
-        love: 8, confidence: 8, resources: 8
+        title: 'Digital Product Consultant / สายบริหารโปรเจกต์',
+        summary: 'ขยับจากสายลงมือทำมาดูแลภาพรวมธุรกิจและกลยุทธ์ผลิตภัณฑ์ให้หลายองค์กร',
+        routine: 'สลับทำงานที่บ้านกับไปพบลูกค้า เช้าวิเคราะห์โจทย์และวางแผน บ่ายเวิร์กชอปกับทีมลูกค้า เย็นสรุปงานและพักผ่อน',
+        year1: 'รับงานที่ปรึกษาหรือโปรเจกต์บริหารผลิตภัณฑ์ 2-3 งาน พร้อมเก็บเป็นCase Study',
+        year3: 'มีลูกค้าประจำและเป็นที่รู้จักในฐานะที่ปรึกษาด้านผลิตภัณฑ์ดิจิทัลในอุตสาหกรรมที่ถนัด',
+        year5: 'เป็น Product Director หรือที่ปรึกษาอิสระที่ออกแบบกลยุทธ์ผลิตภัณฑ์ให้องค์กรได้ทั้งระบบ',
+        questions: 'ฉันจะยังมีความสุขไหม ถ้าบทบาทเปลี่ยนจากการสร้างงานเองเป็นการชี้แนะและตัดสินใจเชิงกลยุทธ์?',
+        gain: 'เห็นภาพธุรกิจที่กว้างขึ้น ได้ทำงานหลากหลายอุตสาหกรรม และมีทางเลือกในการทำงานมากขึ้น',
+        cost: 'ต้องเรียนรู้ทักษะธุรกิจและการสื่อสารเพิ่ม รายได้ช่วงเปลี่ยนผ่านอาจไม่สม่ำเสมอ',
+        nextStep: 'เลือกงานที่เคยทำมา 2 ชิ้น เขียนเป็นCase Study (ปัญหา-สิ่งที่ทำ-ผลลัพธ์) และนัดคุยกับที่ปรึกษา 1 คนใน 14 วัน',
+        love: 7, confidence: 7, resources: 8
       },
       {
-        title: 'สตูดิโอครีเอทีฟ & การเรียนรู้ (Creative Data Studio)',
-        summary: 'สร้างสตูดิโออิสระที่ผสมการเล่าเรื่องด้วยข้อมูล งานออกแบบแบรนดิ้ง และสื่อการเรียนรู้เชิงโต้ตอบ',
-        routine: 'ทำงานจากโฮมสตูดิโอหรือคาเฟ่ เช้าออกแบบสื่อและคอนเทนต์ บ่ายพัฒนาเว็บ/โปรดักต์ให้ลูกค้า เย็นพักผ่อนและทำงานอดิเรก',
-        year1: 'ปล่อยมินิโปรเจกต์หรือสินค้าดิจิทัลชิ้นแรกและสร้างฐานผู้ติดตามอย่างสม่ำเสมอ',
-        year3: 'มีรายได้จากสินค้าดิจิทัลและงานที่ปรึกษา/ออกแบบประจำจนเลี้ยงตัวเองได้',
-        year5: 'ขยายเป็นสตูดิโอขนาดเล็กที่สร้างสื่อและเวิร์กชอปด้าน Data + Design สำหรับคนรุ่นใหม่',
-        questions: 'เมื่อเปลี่ยนจากงานอดิเรกมาเป็นงานที่ต้องผลิตให้ทันเดดไลน์ จะยังสนุกกับมันอยู่ไหม?',
-        gain: 'อิสระเต็มที่เรื่องเวลาและสไตล์งาน ได้ลองไอเดียสร้างสรรค์ของตัวเอง',
-        cost: 'รายได้ช่วงแรกไม่สม่ำเสมอ และต้องรับผิดชอบทั้งงานผลิตและการตลาดเอง',
-        nextStep: 'สร้างต้นแบบจิ๋ว (MVP) 1 ชิ้นที่ใช้เวลาไม่เกิน 3 ชม. แล้วส่งให้คนนอกวิจารณ์ใน 7 วัน',
-        love: 9, confidence: 6, resources: 7
+        title: 'Owner ร้านหนังสืออิสระ & คาเฟ่เวิร์กชอปต่างจังหวัด',
+        summary: 'ใช้ชีวิตช้าลง สร้างพื้นที่ชุมชนและงานคราฟต์ที่รักในเมืองเล็ก',
+        routine: 'เปิดร้านตอนสาย ดูแลหน้าร้านและเมนูเครื่องดื่ม บ่ายจัดเวิร์กชอปหรืองานอ่าน เย็นปิดร้านแล้วเดินเล่นกับชุมชน',
+        year1: 'ทดลองจัดตลาดนัดหนังสือหรือเวิร์กชอปป๊อปอัป และเก็บเงินทุนตั้งต้นสำหรับเปิดร้านจริง',
+        year3: 'เปิดร้านหนังสือและคาเฟ่เล็ก ๆ ที่มีลูกค้าประจำและกิจกรรมสม่ำเสมอทุกเดือน',
+        year5: 'เป็นพื้นที่ชุมชนที่คนในเมืองรู้จัก มีรายได้พอเลี้ยงตัวเอง และมีเวลาให้งานคราฟต์ที่รัก',
+        questions: 'ธุรกิจร้านเล็กในต่างจังหวัดมีลูกค้าและรายได้พอให้อยู่ได้จริงไหม และฉันพร้อมกับงานหน้าร้านทุกวันหรือเปล่า?',
+        gain: 'ชีวิตช้าลงตามที่ต้องการ ได้สร้างพื้นที่และชุมชนที่ภูมิใจ และได้ลงมือทำงานที่รักจริง ๆ',
+        cost: 'รายได้ช่วงแรกไม่แน่นอน ต้องลงทุนเงินและแรงกาย และต้องทำหลายบทบาทด้วยตัวเอง',
+        nextStep: 'จัดเวิร์กชอปหรือป๊อปอัปเล็ก ๆ 1 ครั้งภายใน 7-14 วัน เพื่อดูว่าคนสนใจและตัวเองสนุกกับมันจริงไหม',
+        love: 9, confidence: 5, resources: 6
       }
     ];
 
@@ -754,39 +784,42 @@
     let lastSynthesis = null;
     let handoffPreset = 'roadmap';
 
-    // Smart deterministic fallback for per-plan Gain / Cost / Next Step
-    function buildPlanInsightsFallback(plan, idx) {
-      const title = (plan.title || PLAN_META[idx].label).trim();
-      const lower = `${title} ${plan.summary || ''} ${plan.routine || ''}`.toLowerCase();
+    // Neutral deterministic fallback for per-plan Gain / Cost / Next Step
+    // (used when the AI API is unavailable). Based on plan position only, not on sample content.
+    const FALLBACK_INSIGHTS = [
+      {
+        gain: 'ต่อยอดจากทักษะและประสบการณ์ที่มีอยู่ เติบโตได้ต่อเนื่อง และเห็นภาพความก้าวหน้าชัดเจน',
+        cost: 'อาจติดกรอบเดิมและมีโอกาสลองสิ่งใหม่น้อยลง ถ้าไม่เปิดรับมุมมองอื่น',
+        nextStep: 'ลิสต์ทักษะที่ต้องเสริม 3 ข้อสำหรับก้าวถัดไป และนัดคุยกับคนที่อยู่ในตำแหน่งที่อยากไปถึง 1 คนภายใน 14 วัน'
+      },
+      {
+        gain: 'มีทางเลือกรองรับเมื่อแผนหลักเปลี่ยนไป ได้ใช้ทักษะเดิมในมุมใหม่ และกระจายความเสี่ยง',
+        cost: 'ต้องเรียนรู้ทักษะเพิ่ม และอาจต้องปรับบทบาทหรือรายได้ในช่วงเปลี่ยนผ่าน',
+        nextStep: 'เลือกทักษะที่ต้องเสริม 1 อย่าง เริ่มเรียนหรือลองทำงานเล็ก ๆ และคุยกับคนในสายนี้ 1 คนภายใน 14 วัน'
+      },
+      {
+        gain: 'ได้ลองใช้ชีวิตแบบที่อยากลองจริง ๆ และค้นพบสิ่งที่ชอบโดยไม่ต้องรอให้พร้อมทุกอย่าง',
+        cost: 'รายได้และความมั่นคงช่วงแรกอาจไม่แน่นอน และต้องรับผิดชอบหลายบทบาทด้วยตัวเอง',
+        nextStep: 'ออกแบบการทดลองเล็ก ๆ 1 ชิ้นที่ใช้เวลาไม่เกิน 3 ชั่วโมง แล้วขอความเห็นจากคนนอก 1-2 คนภายใน 7 วัน'
+      }
+    ];
 
-      if (idx === 0 || /รัฐ|ทุน|นโยบาย|gov|trade|ราชการ/.test(lower)) {
-        return {
-          gain: plan.gain?.trim() || 'ความมั่นคงสูง, โอกาสต่อยอดสายงานหรือการศึกษาที่ชัดเจน และสร้างผลกระทบในสเกลใหญ่',
-          cost: plan.cost?.trim() || 'ความคล่องตัวอาจน้อยกว่าสายอิสระ และต้องใช้เวลาวางรากฐานตามขั้นตอนระบบ',
-          nextStep: plan.nextStep?.trim() || 'เช็กเกณฑ์/ไทม์ไลน์สำคัญของเส้นทางนี้ และนัดคุยกับผู้มีประสบการณ์ 1 คนภายใน 14 วัน'
-        };
-      }
-      if (idx === 1 || /product|data|บริษัท|เอกชน|consulting|beauty/.test(lower)) {
-        return {
-          gain: plan.gain?.trim() || 'เติบโตและเรียนรู้เร็ว, ได้ทำงานข้ามสายงาน และรายได้ขยับตามผลงานจริง',
-          cost: plan.cost?.trim() || 'แรงกดดันด้าน KPI/เดดไลน์สูงกว่า และมีการแข่งขันในองค์กรชั้นนำ',
-          nextStep: plan.nextStep?.trim() || 'คัดผลงานเด่น 2 ชิ้นมาเรียบเรียงเป็น Case Study และลิสต์องค์กรเป้าหมาย 5 แห่งใน 7 วัน'
-        };
-      }
+    function buildPlanInsightsFallback(plan, idx) {
+      const base = FALLBACK_INSIGHTS[idx] || FALLBACK_INSIGHTS[0];
       return {
-        gain: plan.gain?.trim() || 'อิสระในการออกแบบเวลาและสไตล์งาน ได้ทดลองไอเดียของตัวเองเต็มที่',
-        cost: plan.cost?.trim() || 'รายได้ช่วงแรกไม่สม่ำเสมอ และต้องรับผิดชอบทั้งงานสร้างสรรค์และการตลาดเอง',
-        nextStep: plan.nextStep?.trim() || 'สร้างต้นแบบจิ๋ว (MVP) 1 ชิ้นที่ใช้เวลาไม่เกิน 3 ชม. แล้วส่งให้คนนอกวิจารณ์ใน 7 วัน'
+        gain: plan.gain?.trim() || base.gain,
+        cost: plan.cost?.trim() || base.cost,
+        nextStep: plan.nextStep?.trim() || base.nextStep
       };
     }
 
-    // 2. Gemini AI Synthesis: Analyze all 3 plans together + generate Gain / Cost / Next Step per plan
+    // 2. AI Synthesis fallback: neutral summary built from the user's own scores
     function buildFallbackSynthesis() {
       const avgLove = plans.reduce((s, p) => s + (Number(p.love) || 0), 0) / 3;
       const highestConfPlan = [...plans].sort((a, b) => (b.confidence || 0) - (a.confidence || 0))[0];
       return {
-        coreTheme: `แกนกลางที่เชื่อมทั้ง 3 แผนคือการแก้ปัญหาด้วยข้อมูลและการสื่อสารที่ชัดเจน (คะแนนความชอบเฉลี่ย ${avgLove.toFixed(1)}/10) โดยไม่จำเป็นต้องทิ้งตัวตนด้านใดด้านหนึ่ง`,
-        blindSpot: `แผนที่ดูพร้อมที่สุดในตอนนี้คือ "${highestConfPlan?.title || 'แผนหลัก'}" แต่ควรระวังสมมติฐานเรื่องเวลาและพลังงานเมื่อต้องทำคู่ขนานกับภาระหลัก`,
+        coreTheme: `ทักษะที่โอนย้ายข้ามแผนได้มักเป็นทักษะพื้นฐาน เช่น การแก้ปัญหา การสื่อสาร และการเรียนรู้สิ่งใหม่ (คะแนนความชอบเฉลี่ย ${avgLove.toFixed(1)}/10) ลองไล่ดูว่าทักษะใดที่คุณใช้ซ้ำอยู่ในทั้ง 3 แผน`,
+        blindSpot: `แผนที่ดูพร้อมที่สุดในตอนนี้คือ "${highestConfPlan?.title || 'แผนหลัก'}" แต่ควรตรวจสอบสมมติฐานเรื่องเวลา เงิน และพลังงานของตัวเองอีกครั้ง และกำหนดสัญญาณที่บอกว่าถึงเวลาเปลี่ยนแผน`,
         microStep: buildPlanInsightsFallback(plans[2], 2).nextStep,
         planInsights: plans.map((p, i) => buildPlanInsightsFallback(p, i))
       };
