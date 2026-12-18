@@ -1,7 +1,7 @@
 // Shared helper for the Gemini serverless functions.
 // Files prefixed with "_" inside /api are NOT exposed as HTTP endpoints by Vercel.
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'];
 const MAX_FIELD_LENGTH = 2000;
 
 export class HttpError extends Error {
@@ -46,15 +46,53 @@ export function sanitizePlan(plan) {
     resources: score(p.resources)
   };
 }
+// Models are tried in order. Google retires models over time (e.g. gemini-2.5-flash is
+// "no longer available to new users"), so we fall back to the next one when a model is
+// unavailable. Set GEMINI_MODEL in the environment to force a preferred model first.
+function getModelCandidates() {
+  const preferred = (process.env.GEMINI_MODEL || '').trim();
+  return [...new Set([preferred, ...DEFAULT_MODELS].filter(Boolean))];
+}
+
+function isModelUnavailable(status, message) {
+  return (
+    status === 404 ||
+    /no longer available|not found|is not supported|deprecated|unsupported model/i.test(message || '')
+  );
+}
+
+// Server-side only: log everything useful for Vercel Logs. The API key is never logged.
+function logGeminiFailure(model, response, data) {
+  console.error('[Gemini API error]', JSON.stringify({
+    model,
+    httpStatus: response.status,
+    errorStatus: data?.error?.status,
+    errorCode: data?.error?.code,
+    message: data?.error?.message,
+    details: data?.error?.details,
+    promptFeedback: data?.promptFeedback
+  }));
+}
+
+async function requestModel(model, apiKey, payload) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  return { response, data };
+}
 
 // Calls Gemini and returns the parsed JSON object. The API key is read from the
 // server environment only and is sent in a header (never in the URL / frontend).
 export async function callGeminiJSON({ systemText, promptText, schema }) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new HttpError(500, 'Missing GEMINI_API_KEY on server');
-
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    console.error('[Gemini] GEMINI_API_KEY is not set in the server environment');
+    throw new HttpError(500, 'Missing GEMINI_API_KEY on server');
+  }
 
   const payload = {
     contents: [{ role: 'user', parts: [{ text: promptText }] }],
@@ -65,25 +103,45 @@ export async function callGeminiJSON({ systemText, promptText, schema }) {
   };
   if (systemText) payload.systemInstruction = { parts: [{ text: systemText }] };
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify(payload)
-  });
+  const models = getModelCandidates();
+  let lastError = null;
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const status = response.status === 429 ? 429 : 502;
-    throw new HttpError(status, data?.error?.message || `Gemini request failed (${response.status})`);
+  for (const model of models) {
+    const { response, data } = await requestModel(model, apiKey, payload);
+
+    if (!response.ok) {
+      logGeminiFailure(model, response, data);
+      const message = data?.error?.message || `Gemini request failed (${response.status})`;
+      lastError = new HttpError(response.status === 429 ? 429 : 502, message);
+      if (isModelUnavailable(response.status, message)) continue; // try next model
+      throw lastError;
+    }
+
+    const candidate = data?.candidates?.[0];
+    const rawText = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
+    if (!rawText) {
+      console.error('[Gemini empty response]', JSON.stringify({
+        model,
+        finishReason: candidate?.finishReason,
+        promptFeedback: data?.promptFeedback
+      }));
+      throw new HttpError(502, 'Gemini returned an empty response');
+    }
+
+    try {
+      return JSON.parse(rawText);
+    } catch {
+      console.error('[Gemini invalid JSON]', JSON.stringify({
+        model,
+        finishReason: candidate?.finishReason,
+        preview: rawText.slice(0, 300)
+      }));
+      throw new HttpError(502, 'Gemini returned invalid JSON');
+    }
   }
 
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) throw new HttpError(502, 'Gemini returned an empty response');
-  try {
-    return JSON.parse(rawText);
-  } catch {
-    throw new HttpError(502, 'Gemini returned invalid JSON');
-  }
+  console.error('[Gemini] all candidate models failed:', models.join(', '));
+  throw lastError || new HttpError(502, 'No Gemini model available');
 }
 
 export function sendError(res, err, label) {

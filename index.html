@@ -847,6 +847,7 @@
         renderCanvas();
         showToast('✨ วิเคราะห์ภาพรวมและสร้าง Gain/Cost/Next Step เรียบร้อยแล้ว');
       } catch (e) {
+        console.error('synthesize failed (using fallback):', e);
         lastSynthesis = buildFallbackSynthesis();
         lastSynthesis.planInsights.forEach((ins, i) => {
           plans[i].gain = ins.gain;
@@ -896,7 +897,9 @@
         showToast('✨ AI ขยายความแผนเรียบร้อยแล้ว');
       } catch (e) {
         // Client-side fallback: keep the user's text untouched and let them continue manually.
-        showToast('ขยายความด้วย AI ไม่สำเร็จ — ข้อมูลเดิมยังอยู่ครบ ลองใหม่ภายหลังหรือกรอกต่อได้เลย');
+        console.error('expand-plan failed:', e);
+        const reason = e && e.name === 'AbortError' ? 'หมดเวลารอ' : String((e && e.message) || '').slice(0, 80);
+        showToast(`ขยายความด้วย AI ไม่สำเร็จ — ข้อมูลเดิมยังอยู่ครบ${reason ? ` (${reason})` : ''}`);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHtml;

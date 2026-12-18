@@ -30,16 +30,51 @@ export default async function handler(req, res) {
     const clean = sanitizePlan(plan);
     const code = String(planCode || 'Plan').slice(0, 40);
 
-    const promptText = `ช่วยขยายความแผนชีวิต 5 ปีนี้ (${code}) ให้เห็นภาพชัดขึ้นเป็นภาษาไทย
-ช่องที่ผู้ใช้เขียนไว้แล้วให้ต่อยอดจากข้อความเดิม ส่วนช่องที่ยังว่างให้เสนอร่างที่สอดคล้องกับชื่อแผนและบริบทอื่น ๆ
-คืนค่า JSON ที่มี summary (ประโยคสรุป 1 บรรทัด), routine (กิจวัตรวันธรรมดา), year1, year3, year5 (หมุดหมาย) และ questions (คำถามหรือสมมติฐานที่ต้องพิสูจน์):
-${JSON.stringify(clean, null, 2)}`;
+    const FIELD_LABELS = {
+      title: 'ชื่อแผน',
+      summary: 'ประโยคสรุป 1 บรรทัด',
+      routine: 'กิจวัตรวันธรรมดา',
+      year1: 'หมุดหมายปีที่ 1',
+      year3: 'หมุดหมายปีที่ 3',
+      year5: 'หมุดหมายปีที่ 5',
+      questions: 'คำถามหรือสมมติฐานที่ต้องพิสูจน์'
+    };
+    const filled = Object.keys(FIELD_LABELS).filter((f) => clean[f].trim());
+    const empty = Object.keys(FIELD_LABELS).filter((f) => !clean[f].trim());
 
-    const data = await callGeminiJSON({
+    // Partial input is fine (e.g. only title + summary), but we need *something* to expand.
+    if (filled.length === 0) {
+      throw new HttpError(400, 'Please fill in at least one field of the plan first');
+    }
+
+    const filledText = filled.map((f) => `- ${FIELD_LABELS[f]} (${f}): ${clean[f]}`).join('\n');
+    const emptyText = empty.length
+      ? empty.map((f) => `- ${FIELD_LABELS[f]} (${f})`).join('\n')
+      : '- (ไม่มี ผู้ใช้กรอกครบทุกช่องแล้ว)';
+
+    const promptText = `ช่วยขยายความแผนชีวิต 5 ปีนี้ (${code}) ให้เห็นภาพชัดขึ้นเป็นภาษาไทย
+ข้อมูลที่ผู้ใช้กรอกไว้แล้ว:
+${filledText}
+
+ช่องที่ผู้ใช้ยังไม่ได้กรอก:
+${emptyText}
+
+คำแนะนำ:
+- ช่องที่กรอกแล้ว ให้ต่อยอดและเกลาให้ชัดขึ้นโดยรักษาเจตนาเดิม
+- ช่องที่ยังว่าง ให้เสนอร่างที่สอดคล้องกับข้อมูลที่มี โดยไม่เดาเรื่องส่วนตัวเกินจริง
+- คืนค่า JSON ที่มี summary (ประโยคสรุป 1 บรรทัด), routine (กิจวัตรวันธรรมดา), year1, year3, year5 (หมุดหมาย) และ questions (คำถามหรือสมมติฐานที่ต้องพิสูจน์) ครบทั้ง 6 ช่อง`;
+
+    const result = await callGeminiJSON({
       systemText: SYSTEM_TEXT,
       promptText,
       schema: SCHEMA
     });
+
+    // Always return all six string fields so the frontend contract is stable.
+    const data = {};
+    for (const f of ['summary', 'routine', 'year1', 'year3', 'year5', 'questions']) {
+      data[f] = typeof result?.[f] === 'string' && result[f].trim() ? result[f].trim() : clean[f];
+    }
     return res.status(200).json(data);
   } catch (err) {
     return sendError(res, err, 'Gemini expand');
