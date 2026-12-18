@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odyssey Plan — 5-Year Life Atlas</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Anuphan & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Anuphan"', '"Noto Sans Thai"', 'sans-serif'],
+            serif: ['"Plus Jakarta Sans"', '"Anuphan"', 'sans-serif'],
+          },
+          colors: {
+            bg: '#FAF9F6',          // Ultra-clean warm off-white
+            surface: '#FFFFFF',
+            softYellow: '#F5EFC6',  // Transparent Yellow (subtle highlights/badges)
+            cerulean: '#A5BCD6',    // Cerulean Blue (Plan A)
+            ceruleanDeep: '#5C7B9E',
+            ceruleanLight: '#EFF4F9',
+            soil: '#4A2E27',        // Potting Soil (Plan B)
+            soilLight: '#F4EFED',
+            java: '#231815',        // Java Brown (Plan C & primary ink)
+            javaLight: '#EFECEB',
+            muted: '#746A67',
+            border: '#E6E0DB',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(165, 188, 214, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(245, 239, 198, 0.22), transparent 40%);
+      color: #231815;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Minimal Range Slider */
+    input[type="range"].minimal-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: #E6E0DB;
+      outline: none;
+    }
+
+    input[type="range"].minimal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--slider-color, #231815);
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(35, 24, 21, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].minimal-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].minimal-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--slider-color, #231815);
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(35, 24, 21, 0.2);
+    }
+
+    /* Subtle fade-in */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Prompt chip hover */
+    .chip-btn {
+      transition: all 0.18s ease;
+    }
+    .chip-btn:hover {
+      background-color: #231815;
+      color: #FAF9F6;
+      border-color: #231815;
+    }
+
+    /* Refined subtle card lift & border rhythm */
+    .surface-card {
+      box-shadow: 0 1px 2px rgba(35, 24, 21, 0.03), 0 8px 24px -16px rgba(35, 24, 21, 0.08);
+    }
+    .plan-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -18px rgba(35, 24, 21, 0.14);
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Simple spinner */
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Animated Route Map */
+    .route-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawRoute 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawRoute {
+      to { stroke-dashoffset: 0; }
+    }
+    .station-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .station-node:hover {
+      transform: scale(1.18);
+    }
+
+    /* Print Layout — Landscape Editorial Poster */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #231815 !important;
+        font-size: 11px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #canvas-view {
+        display: block !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 14px !important;
+      }
+      .plan-card {
+        border: 1px solid #D9D2CC !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        padding: 16px !important;
+      }
+      @page {
+        size: landscape;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Minimal Top Header -->
+  <header id="app-header" class="hidden no-print border-b border-border bg-bg/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-java hover:opacity-75 transition">
+        <span class="w-2.5 h-2.5 rounded-full bg-cerulean"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-soil -ml-1.5"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-java -ml-1.5"></span>
+        <span class="font-serif font-semibold tracking-tight text-base ml-1">Life Atlas</span>
+        <span class="hidden sm:inline text-xs text-muted font-light border-l border-border pl-2.5">Odyssey Plan</span>
+      </button>
+
+      <div id="save-indicator" class="text-xs text-muted flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span>
+        <span>บันทึกอัตโนมัติ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+
+    <!-- ================= 1. LANDING VIEW ================= -->
+    <section id="landing-view" class="flex-1 flex items-center justify-center px-6 py-16 fade-in">
+      <div class="max-w-2xl w-full text-center">
+        <!-- Editorial Badge -->
+        <div class="inline-flex items-center gap-3 mb-8 px-4 py-1.5 rounded-full bg-softYellow/60 border border-java/10">
+          <span class="w-2 h-2 rounded-full bg-cerulean"></span>
+          <span class="w-2 h-2 rounded-full bg-soil"></span>
+          <span class="w-2 h-2 rounded-full bg-java"></span>
+          <span class="font-serif text-xs tracking-widest uppercase text-java/80">5-Year Life Atlas</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-semibold text-java tracking-tight leading-snug mb-5">
+          5 ปีข้างหน้า<br class="hidden sm:block" />ไม่จำเป็นต้องมีแค่ทางเดียว
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed font-light max-w-xl mx-auto mb-12">
+          ลองร่าง <span class="font-medium text-java">3 เส้นทางคู่ขนาน</span> เพื่อเห็นภาพชีวิตในอีก 5 ปีข้างหน้าให้ชัดเจนขึ้น โดยไม่ปิดโอกาสตัวเองตั้งแต่วันนี้
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button onclick="startPlanning()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-java text-bg font-medium text-sm sm:text-base hover:bg-soil transition shadow-sm">
+            เริ่มร่างแผนชีวิต
+          </button>
+          <button onclick="loadSampleAndShowCanvas()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-surface border border-soil/30 text-soil font-medium text-sm sm:text-base hover:bg-soilLight transition">
+            ดูตัวอย่าง
+          </button>
+        </div>
+
+        <!-- 3-Path Palette Preview -->
+        <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div class="surface-card p-5 rounded-2xl bg-surface border border-border/90 border-t-4 border-t-cerulean">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-serif text-xs tracking-widest text-ceruleanDeep uppercase">Plan A</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cerulean"></span>
+            </div>
+            <p class="text-sm font-medium text-java">เส้นทางที่ตั้งใจ</p>
+            <p class="text-xs text-muted mt-1 font-light">แผนหลักที่ต่อยอดจากวันนี้</p>
+          </div>
+          <div class="surface-card p-5 rounded-2xl bg-surface border border-border/90 border-t-4 border-t-soil">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-serif text-xs tracking-widest text-soil uppercase">Plan B</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-soil"></span>
+            </div>
+            <p class="text-sm font-medium text-java">แผนสำรอง</p>
+            <p class="text-xs text-muted mt-1 font-light">ทางเลือกถ้าแผนแรกเปลี่ยนไป</p>
+          </div>
+          <div class="surface-card p-5 rounded-2xl bg-surface border border-border/90 border-t-4 border-t-java">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-serif text-xs tracking-widest text-java uppercase">Plan C</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-java"></span>
+            </div>
+            <p class="text-sm font-medium text-java">แผนที่อยากลอง</p>
+            <p class="text-xs text-muted mt-1 font-light">เส้นทาง Wildcard ที่น่าค้นหา</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. EDITOR VIEW ================= -->
+    <section id="editor-view" class="hidden flex-1 px-4 sm:px-6 py-8 sm:py-12">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Progress & Plan Tabs -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between text-xs text-muted mb-2">
+            <span>ความคืบหน้าโดยรวม</span>
+            <span id="progress-percent" class="font-serif font-semibold text-java">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-java transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-6">
+            <button onclick="switchPlan(0)" id="tab-0" class="plan-tab p-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-cerulean"></span>
+                <span class="font-serif text-[11px] sm:text-xs font-semibold tracking-wider text-ceruleanDeep uppercase">Plan A</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-java truncate">เส้นทางที่ตั้งใจ</p>
+            </button>
+            <button onclick="switchPlan(1)" id="tab-1" class="plan-tab p-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-soil"></span>
+                <span class="font-serif text-[11px] sm:text-xs font-semibold tracking-wider text-soil uppercase">Plan B</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-java truncate">แผนสำรอง</p>
+            </button>
+            <button onclick="switchPlan(2)" id="tab-2" class="plan-tab p-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-java"></span>
+                <span class="font-serif text-[11px] sm:text-xs font-semibold tracking-wider text-java uppercase">Plan C</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-java truncate">แผนที่อยากลอง</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="surface-card bg-surface rounded-3xl border border-border/90 p-6 sm:p-10 fade-in">
+          <!-- Plan Header + Gemini AI Co-pilot -->
+          <div class="mb-8 pb-6 border-b border-border flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <span id="plan-badge" class="inline-block font-serif text-xs tracking-widest uppercase px-3 py-1 rounded-full mb-3"></span>
+              <h2 id="plan-heading" class="text-2xl sm:text-3xl font-semibold text-java tracking-tight"></h2>
+              <p id="plan-desc" class="text-sm text-muted mt-1.5 font-light"></p>
+            </div>
+            <button id="btn-ai-expand" onclick="expandPlanWithGemini()" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-softYellow/80 border border-java/15 text-xs sm:text-sm font-medium text-java hover:bg-java hover:text-bg transition">
+              <span>✨</span>
+              <span>ให้ Gemini AI ช่วยขยายความ</span>
+            </button>
+          </div>
+
+          <div class="space-y-8">
+            <!-- Q1: Plan Title -->
+            <div>
+              <label for="input-title" class="flex items-baseline gap-2 text-sm font-medium text-java mb-2">
+                <span class="font-serif text-xs text-muted">01</span>
+                <span>ตั้งชื่อแผนของคุณ</span>
+              </label>
+              <input id="input-title" type="text" placeholder='เช่น "สายงานที่มั่นคง", "สตูดิโออิสระที่ชอบ"'
+                oninput="updateField('title', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm sm:text-base" />
+            </div>
+
+            <!-- Q2: Summary -->
+            <div>
+              <label for="input-summary" class="flex items-baseline gap-2 text-sm font-medium text-java mb-2">
+                <span class="font-serif text-xs text-muted">02</span>
+                <span>ประโยคสรุป 1 บรรทัดของชีวิตนี้</span>
+              </label>
+              <input id="input-summary" type="text" placeholder="อธิบายภาพรวมของชีวิตในเส้นทางนี้สั้น ๆ 1 ประโยค"
+                oninput="updateField('summary', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm sm:text-base" />
+            </div>
+
+            <!-- Q3: Daily Routine + Prompt Chips -->
+            <div>
+              <label for="input-routine" class="flex items-baseline gap-2 text-sm font-medium text-java mb-2">
+                <span class="font-serif text-xs text-muted">03</span>
+                <span>กิจวัตรและบรรยากาศในวันธรรมดา</span>
+              </label>
+              <textarea id="input-routine" rows="3" placeholder="ตื่นมาทำอะไร อยู่ที่ไหน ทำงานแบบไหน และหลังเลิกงานใช้ชีวิตอย่างไร"
+                oninput="updateField('routine', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm sm:text-base resize-none"></textarea>
+              <!-- Routine Prompt Starter Chips -->
+              <div class="mt-2.5 flex flex-wrap gap-1.5" id="routine-chips">
+                <span class="text-[11px] text-muted self-center mr-1">ตัวช่วย:</span>
+              </div>
+            </div>
+
+            <!-- Q4: 5-Year Milestones + Prompt Chips -->
+            <div>
+              <p class="flex items-baseline gap-2 text-sm font-medium text-java mb-3">
+                <span class="font-serif text-xs text-muted">04</span>
+                <span>หมุดหมายสำคัญ (Year 1 / Year 3 / Year 5)</span>
+              </p>
+              <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="font-serif text-xs font-medium text-muted w-16 shrink-0 uppercase">Year 1</span>
+                  <input id="input-y1" type="text" placeholder="ก้าวแรกที่อยากทำให้เกิดขึ้นในปีนี้"
+                    onfocus="activeMilestoneField = 'year1'"
+                    oninput="updateField('year1', this.value)"
+                    class="flex-1 px-4 py-2.5 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm" />
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="font-serif text-xs font-medium text-muted w-16 shrink-0 uppercase">Year 3</span>
+                  <input id="input-y3" type="text" placeholder="จุดที่คุณเริ่มเชี่ยวชาญหรือขยับขยาย"
+                    onfocus="activeMilestoneField = 'year3'"
+                    oninput="updateField('year3', this.value)"
+                    class="flex-1 px-4 py-2.5 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm" />
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="font-serif text-xs font-medium text-muted w-16 shrink-0 uppercase">Year 5</span>
+                  <input id="input-y5" type="text" placeholder="ภาพชีวิตและผลลัพธ์ที่คุณภูมิใจในอีก 5 ปี"
+                    onfocus="activeMilestoneField = 'year5'"
+                    oninput="updateField('year5', this.value)"
+                    class="flex-1 px-4 py-2.5 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm" />
+                </div>
+              </div>
+              <!-- Milestone Prompt Starter Chips -->
+              <div class="mt-2.5 flex flex-wrap gap-1.5" id="milestone-chips">
+                <span class="text-[11px] text-muted self-center mr-1">ตัวช่วย (เติมลงช่องที่เลือก):</span>
+              </div>
+            </div>
+
+            <!-- Q5: Questions to Test -->
+            <div>
+              <label for="input-questions" class="flex items-baseline gap-2 text-sm font-medium text-java mb-2">
+                <span class="font-serif text-xs text-muted">05</span>
+                <span>คำถามหรือสมมติฐานที่ต้องพิสูจน์</span>
+              </label>
+              <textarea id="input-questions" rows="2" placeholder="เช่น เราจะยังชอบงานนี้ไหมถ้าต้องทำทุกวัน? หรือตลาดรองรับไอเดียนี้จริงหรือเปล่า?"
+                oninput="updateField('questions', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-bg/70 border border-border text-java placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-cerulean/50 focus:border-java/40 transition text-sm sm:text-base resize-none"></textarea>
+            </div>
+
+            <!-- Q6: 3D Sliders -->
+            <div class="pt-2">
+              <p class="flex items-baseline gap-2 text-sm font-medium text-java mb-4">
+                <span class="font-serif text-xs text-muted">06</span>
+                <span>ให้คะแนน 3 มิติของเส้นทางนี้ (0–10)</span>
+              </p>
+              <div class="space-y-5 bg-bg/70 p-5 rounded-2xl border border-border">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-2">
+                    <span class="text-java font-medium">ความชอบ (Love)</span>
+                    <span id="val-love" class="font-serif font-semibold text-java">5 / 10</span>
+                  </div>
+                  <input id="slider-love" type="range" min="0" max="10" value="5" class="minimal-slider"
+                    oninput="updateField('love', Number(this.value))" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-2">
+                    <span class="text-java font-medium">ความมั่นใจ (Confidence)</span>
+                    <span id="val-confidence" class="font-serif font-semibold text-java">5 / 10</span>
+                  </div>
+                  <input id="slider-confidence" type="range" min="0" max="10" value="5" class="minimal-slider"
+                    oninput="updateField('confidence', Number(this.value))" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-2">
+                    <span class="text-java font-medium">ความพร้อม / ทรัพยากร (Resources)</span>
+                    <span id="val-resources" class="font-serif font-semibold text-java">5 / 10</span>
+                  </div>
+                  <input id="slider-resources" type="range" min="0" max="10" value="5" class="minimal-slider"
+                    oninput="updateField('resources', Number(this.value))" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="mt-10 pt-6 border-t border-border flex items-center justify-between gap-4">
+            <button onclick="prevStep()" class="px-6 py-2.5 rounded-full border border-soil/30 text-sm font-medium text-soil hover:bg-soilLight transition">
+              ย้อนกลับ
+            </button>
+            <button onclick="nextStep()" id="btn-next" class="px-7 py-2.5 rounded-full bg-java text-bg text-sm font-medium hover:bg-soil transition shadow-sm">
+              ถัดไป
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 5-YEAR LIFE ATLAS (RESULT VIEW) ================= -->
+    <section id="canvas-view" class="hidden flex-1 px-4 sm:px-6 py-8 sm:py-12 fade-in">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Header & Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <p class="font-serif text-xs tracking-widest uppercase text-muted mb-1">5-Year Life Atlas · Odyssey Plan</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-java tracking-tight">ภาพรวม 3 เส้นทางชีวิตของคุณ</h2>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <!-- Segmented View Switcher -->
+            <div class="inline-flex bg-surface border border-border rounded-full p-1">
+              <button onclick="setCanvasMode('cards')" id="mode-cards" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition">เปรียบเทียบ 3 เส้นทาง</button>
+              <button onclick="setCanvasMode('mindmap')" id="mode-mindmap" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition">แผนผังเส้นทางชีวิต</button>
+            </div>
+            <button onclick="window.print()" class="px-4 py-2 rounded-full bg-java text-bg text-xs sm:text-sm font-medium hover:bg-soil transition">
+              พิมพ์ / PDF
+            </button>
+            <button onclick="copySummary()" class="px-4 py-2 rounded-full bg-surface border border-border text-java text-xs sm:text-sm font-medium hover:bg-soilLight transition">
+              คัดลอกสรุป
+            </button>
+            <button onclick="exportJson()" class="px-3.5 py-2 rounded-full bg-surface border border-border text-java text-xs font-medium hover:bg-soilLight transition">
+              Export JSON
+            </button>
+            <label class="px-3.5 py-2 rounded-full bg-surface border border-border text-java text-xs font-medium hover:bg-soilLight transition cursor-pointer">
+              Import JSON
+              <input type="file" accept="application/json" onchange="importJson(event)" class="hidden" />
+            </label>
+            <button onclick="editAnswers()" class="px-4 py-2 rounded-full bg-surface border border-border text-java text-xs sm:text-sm font-medium hover:bg-soilLight transition">
+              แก้ไขคำตอบ
+            </button>
+            <button onclick="openResetModal()" class="px-3 py-2 rounded-full text-muted text-xs sm:text-sm font-medium hover:text-java transition">
+              เริ่มใหม่
+            </button>
+          </div>
+        </div>
+
+        <!-- Gemini AI Synthesis Banner / Card -->
+        <div id="ai-synthesis-section" class="surface-card mb-8 bg-surface rounded-3xl border border-border/90 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-softYellow/70 text-java text-[11px] font-medium mb-2">
+                <span>✨ Gemini AI Synthesis</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-semibold text-java">AI อ่านภาพรวมชีวิต 5 ปีของคุณ</h3>
+              <p class="text-xs sm:text-sm text-muted font-light mt-0.5">ช่วยมองหาแกนกลางร่วมกัน จุดที่อาจมองข้าม และก้าวแรกใน 7 วัน</p>
+            </div>
+            <button id="btn-ai-synthesis" onclick="synthesizeWithGemini()" class="no-print shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-java text-bg text-xs sm:text-sm font-medium hover:bg-soil transition shadow-xs">
+              <span>✨</span>
+              <span>วิเคราะห์ภาพรวมทั้ง 3 แผน</span>
+            </button>
+          </div>
+
+          <div id="ai-synthesis-result" class="hidden mt-6 pt-6 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Populated by Gemini AI -->
+          </div>
+        </div>
+
+        <!-- Mode A: Parallel Columns -->
+        <div id="canvas-grid" class="print-grid grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Mode B: Interactive Life Journey Map -->
+        <div id="mindmap-view" class="hidden surface-card bg-surface rounded-3xl border border-border/90 p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-border">
+            <div>
+              <p class="font-serif text-[11px] uppercase tracking-widest text-muted">Interactive 5-Year Transit Map</p>
+              <h3 class="text-lg font-semibold text-java">คลิกที่เส้นทางหรือสถานีเพื่อดูรายละเอียด</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="map-filter-buttons">
+              <button type="button" onclick="setMapFocus('all')" id="map-focus-all" class="px-3 py-1 rounded-full text-xs font-medium border transition">ทั้งหมด</button>
+              <button type="button" onclick="setMapFocus(0)" id="map-focus-0" class="px-3 py-1 rounded-full text-xs font-medium border transition">Plan A</button>
+              <button type="button" onclick="setMapFocus(1)" id="map-focus-1" class="px-3 py-1 rounded-full text-xs font-medium border transition">Plan B</button>
+              <button type="button" onclick="setMapFocus(2)" id="map-focus-2" class="px-3 py-1 rounded-full text-xs font-medium border transition">Plan C</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div id="mindmap-svg-wrap" class="min-w-[840px] flex justify-center"></div>
+          </div>
+
+          <!-- Interactive Detail Inspector -->
+          <div id="map-detail-panel" class="mt-5 p-5 rounded-2xl bg-bg border border-border transition-all"></div>
+        </div>
+
+        <!-- AI Handoff Studio -->
+        <section id="ai-handoff-studio" class="no-print surface-card mt-10 bg-surface rounded-3xl border border-border/90 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <p class="font-serif text-xs tracking-widest uppercase text-muted mb-1">AI Handoff Studio</p>
+              <h3 class="text-xl font-semibold text-java">เอาแผน 5 ปีนี้ไปต่อยอดกับ AI ต่อทันที</h3>
+              <p class="text-xs sm:text-sm text-muted font-light mt-0.5">เลือกโจทย์วางแผนจริงจัง ระบบจะแนบบริบททั้ง 3 แผนให้พร้อมกดคัดลอกไปแปะในแชต AI</p>
+            </div>
+            <button onclick="copyHandoffPrompt()" class="shrink-0 px-5 py-2.5 rounded-full bg-java text-bg text-xs sm:text-sm font-medium hover:bg-soil transition shadow-xs">
+              Copy Prompt + สรุป 3 แผน
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4" id="handoff-tabs">
+            <button type="button" onclick="selectHandoffPreset('roadmap')" id="handoff-roadmap" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition">Roadmap 90 วัน</button>
+            <button type="button" onclick="selectHandoffPreset('interview')" id="handoff-interview" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition">สัมภาษณ์ตัวเองในอีก 5 ปี</button>
+            <button type="button" onclick="selectHandoffPreset('prototype')" id="handoff-prototype" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition">โจทย์ทดลอง 30 วันแผนที่ 3</button>
+            <button type="button" onclick="selectHandoffPreset('audit')" id="handoff-audit" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition">จับผิดจุดบอดทั้ง 3 แผน</button>
+            <button type="button" onclick="selectHandoffPreset('narrative')" id="handoff-narrative" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition">สรุป Narrative สมัครงาน/ทุน</button>
+          </div>
+
+          <textarea id="handoff-prompt-preview" rows="8" readonly
+            class="w-full p-4 rounded-2xl bg-bg border border-border text-xs sm:text-sm text-java/90 font-light leading-relaxed focus:outline-none"></textarea>
+        </section>
+
+        <p class="text-center text-xs text-muted mt-10 font-light">
+          Life Atlas คือแผนที่สำหรับทดลองใช้ชีวิต — คุณสามารถกลับมาปรับเปลี่ยนได้เสมอเมื่อได้เรียนรู้สิ่งใหม่
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-java/30 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-surface rounded-2xl border border-border p-6 max-w-sm w-full shadow-lg">
+      <h3 class="text-lg font-semibold text-java mb-2">เริ่มวางแผนใหม่ทั้งหมด?</h3>
+      <p class="text-sm text-muted mb-6 font-light">คำตอบปัจจุบันที่บันทึกไว้ในเบราว์เซอร์จะถูกล้างออก คุณแน่ใจไหม?</p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-full border border-border text-sm font-medium text-java hover:bg-soilLight transition">
+          ยกเลิก
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-full bg-java text-bg text-sm font-medium hover:bg-soil transition">
+          ล้างข้อมูลและเริ่มใหม่
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-java text-bg text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md opacity-0 pointer-events-none translate-y-2 no-print">
+    แจ้งเตือน
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'odyssey_life_atlas_v2';
+    // AI calls go through our own serverless functions (/api/*). The Gemini API key
+    // lives only in the server-side GEMINI_API_KEY environment variable — never here.
+    const API_TIMEOUT_MS = 30000;
+
+    async function callApi(path, payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+      try {
+        const res = await fetch(path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.error) {
+          throw new Error((data && data.error) || `Request failed (${res.status})`);
+        }
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Only the fields the server needs (AI-generated gain/cost/nextStep are excluded).
+    function buildApiPlans() {
+      return plans.map(p => ({
+        title: p.title, summary: p.summary, routine: p.routine,
+        year1: p.year1, year3: p.year3, year5: p.year5, questions: p.questions,
+        love: p.love, confidence: p.confidence, resources: p.resources
+      }));
+    }
+
+    function validateSynthesis(data) {
+      const ok = data && typeof data.coreTheme === 'string' && typeof data.blindSpot === 'string'
+        && typeof data.microStep === 'string' && Array.isArray(data.planInsights) && data.planInsights.length === 3;
+      if (!ok) throw new Error('Unexpected synthesis response');
+    }
+
+    const ROUTINE_CHIPS = [
+      'ทำงานออฟฟิศ',
+      'Work from Anywhere',
+      'ทำงานเดี่ยว',
+      'ทำงานเป็นทีม',
+      'มีเวลาออกกำลังกายเย็น',
+      'เน้นสร้างผลงาน'
+    ];
+
+    const MILESTONE_CHIPS = [
+      'ย้ายสายงาน',
+      'เรียนต่อ',
+      'สร้างแบรนด์ของตัวเอง',
+      'เก็บเงินก้อน',
+      'บาลานซ์ชีวิต'
+    ];
+
+    const PLAN_META = [
+      {
+        code: 'Plan A',
+        label: 'เส้นทางที่ตั้งใจ',
+        desc: 'ต่อยอดจากสิ่งที่ทำอยู่หรือเส้นทางหลักที่คุณวางไว้เดิม',
+        color: '#A5BCD6',
+        deepColor: '#5C7B9E',
+        lightBg: '#EFF4F9',
+        badgeClass: 'bg-ceruleanLight text-ceruleanDeep border border-cerulean/40',
+        borderClass: 'border-cerulean',
+        barClass: 'bg-cerulean',
+        dotClass: 'bg-cerulean'
+      },
+      {
+        code: 'Plan B',
+        label: 'แผนสำรอง',
+        desc: 'ทางเลือกที่มีน้ำหนัก ถ้าแผนแรกเปลี่ยนไปหรือไม่เป็นไปตามคาด',
+        color: '#4A2E27',
+        deepColor: '#4A2E27',
+        lightBg: '#F4EFED',
+        badgeClass: 'bg-soilLight text-soil border border-soil/20',
+        borderClass: 'border-soil',
+        barClass: 'bg-soil',
+        dotClass: 'bg-soil'
+      },
+      {
+        code: 'Plan C',
+        label: 'แผนที่อยากลอง (Wildcard)',
+        desc: 'ตัดเรื่องความคาดหวังออก แล้วลองใช้ชีวิตแบบที่อยากลองจริง ๆ',
+        color: '#231815',
+        deepColor: '#231815',
+        lightBg: '#EFECEB',
+        badgeClass: 'bg-javaLight text-java border border-java/20',
+        borderClass: 'border-java',
+        barClass: 'bg-java',
+        dotClass: 'bg-java'
+      }
+    ];
+
+    const SAMPLE_PLANS = [
+      {
+        title: 'เส้นทางสายข้อมูลและนโยบาย (Gov-Tech & Trade)',
+        summary: 'เดินสายทุนการศึกษา/ภาครัฐ กลับมาใช้ Data และ AI ขับเคลื่อนการค้าระหว่างประเทศอย่างมั่นคง',
+        routine: 'ทำงานไฮบริด ประชุมนโยบายกับทีมเทคนิค วิเคราะห์ข้อมูลด้วย SQL/Python และตีแบดมินตันช่วงเย็น',
+        year1: 'จบสหกิจ/งานวิจัยหลัก และเตรียมตัวสอบชิงทุนหรือสายงานวิเคราะห์ข้อมูลภาครัฐ',
+        year3: 'เรียนต่อหรือเก็บประสบการณ์เฉพาะทางด้าน Data Governance และระบบวิเคราะห์ตลาด',
+        year5: 'เป็นกำลังหลักด้านข้อมูลในหน่วยงานที่วางระบบดิจิทัลให้เกิดผลจริง',
+        questions: 'วัฒนธรรมการทำงานภาครัฐมีความคล่องตัวพอให้เติบโตได้ในระยะยาวไหม?',
+        gain: 'ความมั่นคงสูง, เครือข่ายระดับนโยบาย, สวัสดิการและสมดุลชีวิตชัดเจน',
+        cost: 'ขั้นตอนอนุมัติอาจช้ากว่าเอกชน, มีเงื่อนไขผูกพันหรือระยะเวลาตามระบบ',
+        nextStep: 'สรุปรายการคุณสมบัติที่ต้องเตรียมและนัดคุยกับรุ่นพี่หรือผู้มีประสบการณ์ 1 คนใน 14 วัน',
+        love: 8, confidence: 8, resources: 9
+      },
+      {
+        title: 'สายโปรดักต์และที่ปรึกษาเอกชน (Product & Data)',
+        summary: 'เข้าสู่ภาคเอกชนในบทบาท Product Owner หรือ Data/Business Analyst ที่ขับเคลื่อนด้วยข้อมูลจริง',
+        routine: 'Work from Anywhere สลับเข้าออฟฟิศ ทำงานร่วมกับทีม UX/UI และวิศวกร รอบ Sprint ชัดเจน',
+        year1: 'รวมพอร์ตโฟลิโอเคสจริงและสมัครตำแหน่ง Junior Product/Data Analyst หรือ MT',
+        year3: 'ดูแลฟีเจอร์หลักของผลิตภัณฑ์และวัดผลลัพธ์ทางธุรกิจได้ด้วยตัวเอง',
+        year5: 'ก้าวสู่ Product Manager หรือ Lead Analytics ที่สร้างผลกระทบให้รายได้องค์กร',
+        questions: 'ระหว่างบทบาท Product Owner กับ Data Analyst บทบาทไหนให้พลังงานเมื่อทำต่อเนื่อง 8 ชม.?',
+        gain: 'เรียนรู้เร็ว, รายได้ปรับตามผลงาน, พอร์ตโฟลิโอแข็งแรงในตลาดงาน',
+        cost: 'แรงกดดันด้าน KPI สูง, ความมั่นคงขึ้นกับสภาวะธุรกิจและโครงสร้างทีม',
+        nextStep: 'คัดเคสงานที่เคยทำ 2 ชิ้นมาเรียบเรียงเป็น Case Study (Problem-Action-Impact) ภายใน 7 วัน',
+        love: 8, confidence: 8, resources: 8
+      },
+      {
+        title: 'สตูดิโอครีเอทีฟ & การเรียนรู้ (Creative Data Studio)',
+        summary: 'สร้างสตูดิโออิสระที่ผสมการเล่าเรื่องด้วยข้อมูล งานออกแบบแบรนดิ้ง และสื่อการเรียนรู้เชิงโต้ตอบ',
+        routine: 'ทำงานจากโฮมสตูดิโอหรือคาเฟ่ เช้าออกแบบสื่อและคอนเทนต์ บ่ายพัฒนาเว็บ/โปรดักต์ให้ลูกค้า เย็นพักผ่อนและทำงานอดิเรก',
+        year1: 'ปล่อยมินิโปรเจกต์หรือสินค้าดิจิทัลชิ้นแรกและสร้างฐานผู้ติดตามอย่างสม่ำเสมอ',
+        year3: 'มีรายได้จากสินค้าดิจิทัลและงานที่ปรึกษา/ออกแบบประจำจนเลี้ยงตัวเองได้',
+        year5: 'ขยายเป็นสตูดิโอขนาดเล็กที่สร้างสื่อและเวิร์กชอปด้าน Data + Design สำหรับคนรุ่นใหม่',
+        questions: 'เมื่อเปลี่ยนจากงานอดิเรกมาเป็นงานที่ต้องผลิตให้ทันเดดไลน์ จะยังสนุกกับมันอยู่ไหม?',
+        gain: 'อิสระเต็มที่เรื่องเวลาและสไตล์งาน ได้ลองไอเดียสร้างสรรค์ของตัวเอง',
+        cost: 'รายได้ช่วงแรกไม่สม่ำเสมอ และต้องรับผิดชอบทั้งงานผลิตและการตลาดเอง',
+        nextStep: 'สร้างต้นแบบจิ๋ว (MVP) 1 ชิ้นที่ใช้เวลาไม่เกิน 3 ชม. แล้วส่งให้คนนอกวิจารณ์ใน 7 วัน',
+        love: 9, confidence: 6, resources: 7
+      }
+    ];
+
+    function createEmptyPlans() {
+      return [
+        { title: '', summary: '', routine: '', year1: '', year3: '', year5: '', questions: '', gain: '', cost: '', nextStep: '', love: 5, confidence: 5, resources: 5 },
+        { title: '', summary: '', routine: '', year1: '', year3: '', year5: '', questions: '', gain: '', cost: '', nextStep: '', love: 5, confidence: 5, resources: 5 },
+        { title: '', summary: '', routine: '', year1: '', year3: '', year5: '', questions: '', gain: '', cost: '', nextStep: '', love: 5, confidence: 5, resources: 5 }
+      ];
+    }
+
+    let plans = createEmptyPlans();
+    let currentPlanIndex = 0;
+    let activeMilestoneField = 'year1';
+    let canvasMode = 'cards';
+    let mapFocus = 'all';
+    let selectedStation = { planIdx: 0, stage: 'year1' };
+    let lastSynthesis = null;
+    let handoffPreset = 'roadmap';
+
+    // Smart deterministic fallback for per-plan Gain / Cost / Next Step
+    function buildPlanInsightsFallback(plan, idx) {
+      const title = (plan.title || PLAN_META[idx].label).trim();
+      const lower = `${title} ${plan.summary || ''} ${plan.routine || ''}`.toLowerCase();
+
+      if (idx === 0 || /รัฐ|ทุน|นโยบาย|gov|trade|ราชการ/.test(lower)) {
+        return {
+          gain: plan.gain?.trim() || 'ความมั่นคงสูง, โอกาสต่อยอดสายงานหรือการศึกษาที่ชัดเจน และสร้างผลกระทบในสเกลใหญ่',
+          cost: plan.cost?.trim() || 'ความคล่องตัวอาจน้อยกว่าสายอิสระ และต้องใช้เวลาวางรากฐานตามขั้นตอนระบบ',
+          nextStep: plan.nextStep?.trim() || 'เช็กเกณฑ์/ไทม์ไลน์สำคัญของเส้นทางนี้ และนัดคุยกับผู้มีประสบการณ์ 1 คนภายใน 14 วัน'
+        };
+      }
+      if (idx === 1 || /product|data|บริษัท|เอกชน|consulting|beauty/.test(lower)) {
+        return {
+          gain: plan.gain?.trim() || 'เติบโตและเรียนรู้เร็ว, ได้ทำงานข้ามสายงาน และรายได้ขยับตามผลงานจริง',
+          cost: plan.cost?.trim() || 'แรงกดดันด้าน KPI/เดดไลน์สูงกว่า และมีการแข่งขันในองค์กรชั้นนำ',
+          nextStep: plan.nextStep?.trim() || 'คัดผลงานเด่น 2 ชิ้นมาเรียบเรียงเป็น Case Study และลิสต์องค์กรเป้าหมาย 5 แห่งใน 7 วัน'
+        };
+      }
+      return {
+        gain: plan.gain?.trim() || 'อิสระในการออกแบบเวลาและสไตล์งาน ได้ทดลองไอเดียของตัวเองเต็มที่',
+        cost: plan.cost?.trim() || 'รายได้ช่วงแรกไม่สม่ำเสมอ และต้องรับผิดชอบทั้งงานสร้างสรรค์และการตลาดเอง',
+        nextStep: plan.nextStep?.trim() || 'สร้างต้นแบบจิ๋ว (MVP) 1 ชิ้นที่ใช้เวลาไม่เกิน 3 ชม. แล้วส่งให้คนนอกวิจารณ์ใน 7 วัน'
+      };
+    }
+
+    // 2. Gemini AI Synthesis: Analyze all 3 plans together + generate Gain / Cost / Next Step per plan
+    function buildFallbackSynthesis() {
+      const avgLove = plans.reduce((s, p) => s + (Number(p.love) || 0), 0) / 3;
+      const highestConfPlan = [...plans].sort((a, b) => (b.confidence || 0) - (a.confidence || 0))[0];
+      return {
+        coreTheme: `แกนกลางที่เชื่อมทั้ง 3 แผนคือการแก้ปัญหาด้วยข้อมูลและการสื่อสารที่ชัดเจน (คะแนนความชอบเฉลี่ย ${avgLove.toFixed(1)}/10) โดยไม่จำเป็นต้องทิ้งตัวตนด้านใดด้านหนึ่ง`,
+        blindSpot: `แผนที่ดูพร้อมที่สุดในตอนนี้คือ "${highestConfPlan?.title || 'แผนหลัก'}" แต่ควรระวังสมมติฐานเรื่องเวลาและพลังงานเมื่อต้องทำคู่ขนานกับภาระหลัก`,
+        microStep: buildPlanInsightsFallback(plans[2], 2).nextStep,
+        planInsights: plans.map((p, i) => buildPlanInsightsFallback(p, i))
+      };
+    }
+
+    async function synthesizeWithGemini() {
+      const btn = document.getElementById('btn-ai-synthesis');
+      const originalHtml = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>กำลังวิเคราะห์...</span>`;
+
+      try {
+        const data = await callApi('/api/synthesize', { plans: buildApiPlans() });
+        validateSynthesis(data);
+        lastSynthesis = data;
+        if (Array.isArray(data.planInsights) && data.planInsights.length === 3) {
+          data.planInsights.forEach((ins, i) => {
+            plans[i].gain = ins.gain || '';
+            plans[i].cost = ins.cost || '';
+            plans[i].nextStep = ins.nextStep || '';
+          });
+          saveState();
+        }
+        renderCanvas();
+        showToast('✨ วิเคราะห์ภาพรวมและสร้าง Gain/Cost/Next Step เรียบร้อยแล้ว');
+      } catch (e) {
+        lastSynthesis = buildFallbackSynthesis();
+        lastSynthesis.planInsights.forEach((ins, i) => {
+          plans[i].gain = ins.gain;
+          plans[i].cost = ins.cost;
+          plans[i].nextStep = ins.nextStep;
+        });
+        saveState();
+        renderCanvas();
+        showToast('ใช้โหมดวิเคราะห์เบื้องต้น (Fallback) สร้าง Gain/Cost/Next Step แล้ว');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    async function expandPlanWithGemini() {
+      const btn = document.getElementById('btn-ai-expand');
+      const originalHtml = btn.innerHTML;
+      const idx = currentPlanIndex;
+      const plan = plans[idx];
+      const hasInput = ['title', 'summary', 'routine', 'year1', 'year3', 'year5', 'questions']
+        .some(f => String(plan[f] || '').trim());
+
+      if (!hasInput) {
+        showToast('กรอกข้อมูลในแผนนี้สักเล็กน้อยก่อน แล้วค่อยให้ AI ช่วยขยายความ');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>กำลังขยายความ...</span>`;
+
+      try {
+        const data = await callApi('/api/expand-plan', {
+          plan: {
+            title: plan.title, summary: plan.summary, routine: plan.routine,
+            year1: plan.year1, year3: plan.year3, year5: plan.year5, questions: plan.questions,
+            love: plan.love, confidence: plan.confidence, resources: plan.resources
+          },
+          planCode: PLAN_META[idx].code
+        });
+
+        ['summary', 'routine', 'year1', 'year3', 'year5', 'questions'].forEach(f => {
+          if (typeof data[f] === 'string' && data[f].trim()) plans[idx][f] = data[f].trim();
+        });
+        saveState();
+        if (currentPlanIndex === idx) renderEditor();
+        showToast('✨ AI ขยายความแผนเรียบร้อยแล้ว');
+      } catch (e) {
+        // Client-side fallback: keep the user's text untouched and let them continue manually.
+        showToast('ขยายความด้วย AI ไม่สำเร็จ — ข้อมูลเดิมยังอยู่ครบ ลองใหม่ภายหลังหรือกรอกต่อได้เลย');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function renderSynthesis(data) {
+      const box = document.getElementById('ai-synthesis-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-ceruleanLight/70 border border-cerulean/30">
+          <p class="font-serif text-[11px] uppercase tracking-wider text-ceruleanDeep mb-1">Core Transferable Skills</p>
+          <p class="text-xs font-semibold text-java mb-1.5">ทักษะที่โอนย้ายข้ามแผนได้</p>
+          <p class="text-sm text-java/85 font-light leading-relaxed">${escapeHtml(data.coreTheme)}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-soilLight/80 border border-soil/15">
+          <p class="font-serif text-[11px] uppercase tracking-wider text-soil mb-1">Biggest Risk &amp; Pivot Trigger</p>
+          <p class="text-xs font-semibold text-java mb-1.5">สมมติฐานที่เสี่ยงที่สุด &amp; สัญญาณเปลี่ยนแผน</p>
+          <p class="text-sm text-java/85 font-light leading-relaxed">${escapeHtml(data.blindSpot)}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-softYellow/50 border border-java/15">
+          <p class="font-serif text-[11px] uppercase tracking-wider text-java mb-1">7-Day Micro-step</p>
+          <p class="text-xs font-semibold text-java mb-1.5">ก้าวแรกใน 7 วัน (Plan C)</p>
+          <p class="text-sm text-java/85 font-light leading-relaxed">${escapeHtml(data.microStep)}</p>
+        </div>
+      `;
+    }
+
+    // Build Prompt Starter Chips
+    function initChips() {
+      const rWrap = document.getElementById('routine-chips');
+      ROUTINE_CHIPS.forEach(text => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-btn px-3 py-1 rounded-full bg-bg border border-border text-xs text-java/85';
+        b.textContent = `+ ${text}`;
+        b.onclick = () => appendChip('routine', 'input-routine', text);
+        rWrap.appendChild(b);
+      });
+
+      const mWrap = document.getElementById('milestone-chips');
+      MILESTONE_CHIPS.forEach(text => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-btn px-3 py-1 rounded-full bg-bg border border-border text-xs text-java/85';
+        b.textContent = `+ ${text}`;
+        b.onclick = () => {
+          const map = { year1: 'input-y1', year3: 'input-y3', year5: 'input-y5' };
+          appendChip(activeMilestoneField, map[activeMilestoneField], text);
+        };
+        mWrap.appendChild(b);
+      });
+    }
+
+    function appendChip(field, inputId, text) {
+      const current = (plans[currentPlanIndex][field] || '').trim();
+      const nextVal = current ? `${current}, ${text}` : text;
+      plans[currentPlanIndex][field] = nextVal;
+      document.getElementById(inputId).value = nextVal;
+      saveState();
+      updateProgress();
+    }
+
+    // Storage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 3) plans = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+      } catch (e) {}
+    }
+
+    // Navigation
+    function showView(id) {
+      ['landing-view', 'editor-view', 'canvas-view'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      document.getElementById('app-header').classList.toggle('hidden', id === 'landing-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() { showView('landing-view'); }
+    function startPlanning() { currentPlanIndex = 0; renderEditor(); showView('editor-view'); }
+    function editAnswers() { renderEditor(); showView('editor-view'); }
+
+    function loadSampleAndShowCanvas() {
+      plans = JSON.parse(JSON.stringify(SAMPLE_PLANS));
+      saveState();
+      renderCanvas();
+      showView('canvas-view');
+    }
+
+    function switchPlan(i) { currentPlanIndex = i; renderEditor(); }
+    function prevStep() {
+      if (currentPlanIndex > 0) { currentPlanIndex--; renderEditor(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else goHome();
+    }
+    function nextStep() {
+      if (currentPlanIndex < 2) { currentPlanIndex++; renderEditor(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else { renderCanvas(); showView('canvas-view'); }
+    }
+
+    function updateField(field, value) {
+      plans[currentPlanIndex][field] = value;
+      saveState();
+      if (['love', 'confidence', 'resources'].includes(field)) {
+        document.getElementById(`val-${field}`).textContent = `${value} / 10`;
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const fields = ['title', 'summary', 'routine', 'year1', 'year3', 'year5', 'questions'];
+      let filled = 0;
+      plans.forEach(p => fields.forEach(f => { if (String(p[f] || '').trim()) filled++; }));
+      const pct = Math.round((filled / (3 * fields.length)) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+    }
+
+    function renderEditor() {
+      const meta = PLAN_META[currentPlanIndex];
+      const data = plans[currentPlanIndex];
+
+      PLAN_META.forEach((m, i) => {
+        const tab = document.getElementById(`tab-${i}`);
+        tab.className = i === currentPlanIndex
+          ? `plan-tab p-3 rounded-xl border-2 text-left transition bg-surface shadow-xs ${m.borderClass}`
+          : 'plan-tab p-3 rounded-xl border border-border text-left transition bg-bg/60 hover:bg-surface opacity-75 hover:opacity-100';
+      });
+
+      const badge = document.getElementById('plan-badge');
+      badge.textContent = meta.code;
+      badge.className = `inline-block font-serif text-xs tracking-widest uppercase px-3 py-1 rounded-full mb-3 ${meta.badgeClass}`;
+
+      document.getElementById('plan-heading').textContent = meta.label;
+      document.getElementById('plan-desc').textContent = meta.desc;
+
+      document.getElementById('input-title').value = data.title || '';
+      document.getElementById('input-summary').value = data.summary || '';
+      document.getElementById('input-routine').value = data.routine || '';
+      document.getElementById('input-y1').value = data.year1 || '';
+      document.getElementById('input-y3').value = data.year3 || '';
+      document.getElementById('input-y5').value = data.year5 || '';
+      document.getElementById('input-questions').value = data.questions || '';
+
+      ['love', 'confidence', 'resources'].forEach(k => {
+        const s = document.getElementById(`slider-${k}`);
+        s.value = data[k] ?? 5;
+        s.style.setProperty('--slider-color', meta.color);
+        document.getElementById(`val-${k}`).textContent = `${data[k] ?? 5} / 10`;
+      });
+
+      document.getElementById('btn-next').textContent = currentPlanIndex === 2 ? 'ดูภาพรวม 5-Year Life Atlas' : 'ถัดไป';
+      updateProgress();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Canvas Mode Switcher
+    function setCanvasMode(mode) {
+      if (mode === 'infographic') mode = 'mindmap';
+      canvasMode = mode;
+      ['cards', 'mindmap'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-java text-bg transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-muted hover:text-java transition';
+      });
+      document.getElementById('canvas-grid').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('mindmap-view').classList.toggle('hidden', mode !== 'mindmap');
+      if (mode === 'mindmap') renderMindmap();
+    }
+
+    function renderBar(label, value, barClass) {
+      const score = Math.max(0, Math.min(10, Number(value) || 0));
+      const pct = score * 10;
+      return `
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="text-muted">${escapeHtml(label)}</span>
+            <span class="font-serif font-semibold text-java">${score} / 10</span>
+          </div>
+          <div class="w-full h-1.5 bg-bg rounded-full overflow-hidden border border-border/60">
+            <div class="h-full rounded-full ${barClass} transition-all duration-300" style="width: ${pct}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCanvas() {
+      const grid = document.getElementById('canvas-grid');
+      grid.innerHTML = '';
+
+      plans.forEach((p, idx) => {
+        const meta = PLAN_META[idx];
+        const autoIns = buildPlanInsightsFallback(p, idx);
+        const gainText = (p.gain || '').trim() || autoIns.gain;
+        const costText = (p.cost || '').trim() || autoIns.cost;
+        const nextStepText = (p.nextStep || '').trim() || autoIns.nextStep;
+        const card = document.createElement('article');
+        card.className = 'plan-card surface-card bg-surface rounded-3xl border border-border/90 border-t-4 p-6 sm:p-7 flex flex-col justify-between';
+        card.style.borderTopColor = meta.color;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-xs tracking-widest uppercase px-3 py-1 rounded-full ${meta.badgeClass}">${meta.code}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${meta.dotClass}"></span>
+            </div>
+            <p class="text-xs text-muted mb-1">${meta.label}</p>
+            <h3 class="text-xl font-semibold text-java leading-snug mb-3">${escapeHtml(p.title.trim() || 'ยังไม่ได้ตั้งชื่อแผน')}</h3>
+            <p class="text-sm text-java/80 font-light leading-relaxed pb-5 border-b border-border">${escapeHtml(p.summary.trim() || '—')}</p>
+
+            <div class="mt-5">
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mb-1.5">กิจวัตรและบรรยากาศ</p>
+              <p class="text-sm text-java/80 font-light leading-relaxed whitespace-pre-line">${escapeHtml(p.routine.trim() || '—')}</p>
+            </div>
+
+            <div class="mt-6">
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mb-3">หมุดหมาย 5 ปี</p>
+              <div class="space-y-3 relative pl-4 border-l border-border">
+                <div class="relative">
+                  <span class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full ${meta.dotClass}"></span>
+                  <p class="font-serif text-[11px] text-muted uppercase">Year 1</p>
+                  <p class="text-sm text-java/85 font-light">${escapeHtml(p.year1.trim() || '—')}</p>
+                </div>
+                <div class="relative">
+                  <span class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full ${meta.dotClass} opacity-75"></span>
+                  <p class="font-serif text-[11px] text-muted uppercase">Year 3</p>
+                  <p class="text-sm text-java/85 font-light">${escapeHtml(p.year3.trim() || '—')}</p>
+                </div>
+                <div class="relative">
+                  <span class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full ${meta.dotClass} opacity-50"></span>
+                  <p class="font-serif text-[11px] text-muted uppercase">Year 5</p>
+                  <p class="text-sm text-java/85 font-light">${escapeHtml(p.year5.trim() || '—')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-2xl bg-bg border border-border/80">
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mb-1">คำถามที่ต้องพิสูจน์</p>
+              <p class="text-xs sm:text-sm text-java/85 font-light leading-relaxed">${escapeHtml(p.questions.trim() || '—')}</p>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-2.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-ceruleanLight/50 border border-cerulean/30">
+                <p class="font-medium text-ceruleanDeep mb-0.5">✨ สิ่งที่ได้ (Gain · AI)</p>
+                <p class="text-java/85 font-light leading-relaxed">${escapeHtml(gainText)}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-soilLight/60 border border-soil/20">
+                <p class="font-medium text-soil mb-0.5">✨ สิ่งที่ต้องแลก (Cost · AI)</p>
+                <p class="text-java/85 font-light leading-relaxed">${escapeHtml(costText)}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-softYellow/45 border border-java/15">
+                <p class="font-medium text-java mb-0.5">✨ ก้าวแรกใน 7–14 วัน (AI)</p>
+                <p class="text-java/85 font-light leading-relaxed">${escapeHtml(nextStepText)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-border space-y-3">
+            ${renderBar('ความชอบ', p.love, meta.barClass)}
+            ${renderBar('ความมั่นใจ', p.confidence, meta.barClass)}
+            ${renderBar('ความพร้อม', p.resources, meta.barClass)}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (lastSynthesis) renderSynthesis(lastSynthesis);
+      renderHandoffPrompt();
+      setCanvasMode(canvasMode);
+    }
+
+    // AI Handoff Studio Presets
+    function selectHandoffPreset(preset) {
+      handoffPreset = preset;
+      renderHandoffPrompt();
+    }
+
+    function buildCompactPlansContext() {
+      return plans.map((p, i) => {
+        const m = PLAN_META[i];
+        const ins = buildPlanInsightsFallback(p, i);
+        return `- ${m.code} (${p.title || m.label}): ${p.summary || '-'} | Y1: ${p.year1 || '-'} / Y3: ${p.year3 || '-'} / Y5: ${p.year5 || '-'} | ได้: ${p.gain || ins.gain} | แลก: ${p.cost || ins.cost} | ก้าวแรก: ${p.nextStep || ins.nextStep}`;
+      }).join('\n');
+    }
+
+    function renderHandoffPrompt() {
+      const presets = {
+        roadmap: 'ช่วยแตกแผนที่เหมาะกับฉันที่สุดใน 3 แผนนี้ เป็น Roadmap 90 วันแบบแบ่งรายเดือน พร้อมทักษะที่ต้องฝึกและเกณฑ์วัดผล',
+        interview: 'สวมบทบาทเป็น "ตัวฉันในอีก 5 ปีข้างหน้า" แล้วสัมภาษณ์ฉันตรง ๆ ว่าใน 3 แผนนี้มีตรงไหนที่คิดเข้าข้างตัวเองหรือพลาดอะไรไปบ้าง',
+        prototype: 'ดึงเฉพาะ Plan C มาออกแบบโจทย์ทดลองใช้ชีวิต 30 วัน (ใช้เวลาไม่เกินวันละ 45 นาที) เพื่อทดสอบสมมติฐานว่าชอบจริงไหม',
+        audit: 'ทำหน้าที่เป็น Critical Mentor จับผิดจุดบอด ความเสี่ยงด้านการเงิน/เวลา และระบุ Pivot Trigger (สัญญาณเตือนให้เปลี่ยนแผน) ของทั้ง 3 แผน',
+        narrative: 'สรุป Core Transferable Skills จากทั้ง 3 แผน แล้วเขียน Narrative สั้น ๆ สำหรับใช้แนะนำตัวในใบสมัครงาน ทุนการศึกษา หรือพอร์ตโฟลิโอ'
+      };
+
+      ['roadmap', 'interview', 'prototype', 'audit', 'narrative'].forEach(key => {
+        const btn = document.getElementById(`handoff-${key}`);
+        if (!btn) return;
+        btn.className = key === handoffPreset
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-medium border bg-java text-bg border-java transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium border bg-bg text-java/80 border-border hover:bg-soilLight transition';
+      });
+
+      const preview = document.getElementById('handoff-prompt-preview');
+      if (preview) {
+        preview.value = `${presets[handoffPreset] || presets.roadmap}\n\nบริบท 3 เส้นทางของฉัน:\n${buildCompactPlansContext()}`;
+      }
+    }
+
+    function copyHandoffPrompt() {
+      const preview = document.getElementById('handoff-prompt-preview');
+      if (!preview) return;
+      preview.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอก Prompt พร้อมสรุป 3 แผนแล้ว');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาลองอีกครั้ง');
+      }
+    }
+
+    function setMapFocus(focus) {
+      mapFocus = focus;
+      if (focus !== 'all') {
+        selectedStation = { planIdx: focus, stage: selectedStation.stage || 'year1' };
+      }
+      renderMindmap();
+    }
+
+    function selectMapStation(planIdx, stage) {
+      selectedStation = { planIdx, stage };
+      renderMapDetail();
+    }
+
+    function renderMapDetail() {
+      const panel = document.getElementById('map-detail-panel');
+      if (!panel) return;
+      const { planIdx, stage } = selectedStation;
+      const p = plans[planIdx];
+      const meta = PLAN_META[planIdx];
+      const ins = buildPlanInsightsFallback(p, planIdx);
+
+      const stageMap = {
+        year1: { label: 'Year 1 · ก้าวแรก', text: p.year1 || 'ยังไม่ได้กรอกหมุดหมายปีที่ 1' },
+        year3: { label: 'Year 3 · จุดขยับขยาย', text: p.year3 || 'ยังไม่ได้กรอกหมุดหมายปีที่ 3' },
+        year5: { label: 'Year 5 · ภาพปลายทาง', text: p.year5 || 'ยังไม่ได้กรอกหมุดหมายปีที่ 5' }
+      };
+      const st = stageMap[stage] || stageMap.year1;
+
+      panel.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="font-serif text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.code}</span>
+              <span class="text-xs font-medium text-muted">${st.label}</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-semibold text-java mb-1">${escapeHtml(p.title || meta.label)}</h4>
+            <p class="text-sm text-java/85 font-light leading-relaxed">${escapeHtml(st.text)}</p>
+          </div>
+          <div class="md:w-72 shrink-0 grid grid-cols-1 gap-2 text-xs">
+            <div class="p-3 rounded-xl bg-surface border border-border">
+              <span class="font-medium text-ceruleanDeep block mb-0.5">สิ่งที่ได้ (Gain)</span>
+              <span class="text-java/80 font-light">${escapeHtml(p.gain || ins.gain)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-surface border border-border">
+              <span class="font-medium text-soil block mb-0.5">ก้าวแรกใน 7–14 วัน</span>
+              <span class="text-java/80 font-light">${escapeHtml(p.nextStep || ins.nextStep)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMindmap() {
+      const wrap = document.getElementById('mindmap-svg-wrap');
+      if (!wrap) return;
+
+      // Update filter button styles
+      ['all', 0, 1, 2].forEach(key => {
+        const btn = document.getElementById(`map-focus-${key}`);
+        if (!btn) return;
+        const active = mapFocus === key;
+        btn.className = active
+          ? 'px-3 py-1 rounded-full text-xs font-medium border bg-java text-bg border-java transition'
+          : 'px-3 py-1 rounded-full text-xs font-medium border bg-bg text-java/80 border-border hover:bg-soilLight transition';
+      });
+
+      const yLines = [110, 265, 420];
+      const xStart = 150;
+      const xY1 = 360;
+      const xY3 = 580;
+      const xY5 = 800;
+
+      const routes = plans.map((p, i) => {
+        const meta = PLAN_META[i];
+        const y = yLines[i];
+        const isDimmed = mapFocus !== 'all' && mapFocus !== i;
+        const opacity = isDimmed ? '0.2' : '1';
+        const avg = (((Number(p.love) || 0) + (Number(p.confidence) || 0) + (Number(p.resources) || 0)) / 3).toFixed(1);
+
+        const shortText = (txt, max) => {
+          const clean = String(txt || '—').trim();
+          return escapeHtml(clean.length > max ? clean.slice(0, max) + '…' : clean);
+        };
+
+        const pathD = `M ${xStart} 265 C 235 265, 225 ${y}, 295 ${y} L ${xY5} ${y}`;
+
+        return `
+          <g style="opacity: ${opacity}; transition: opacity 0.25s ease;">
+            <!-- Subtle Background Halo -->
+            <path d="${pathD}" fill="none" stroke="${meta.lightBg}" stroke-width="18" stroke-linecap="round" />
+            <!-- Animated Main Transit Line -->
+            <path class="route-path" d="${pathD}" fill="none" stroke="${meta.color}" stroke-width="5" stroke-linecap="round" style="animation-delay: ${i * 0.12}s;" />
+
+            <!-- Route Label -->
+            <g onclick="selectMapStation(${i}, 'year1')" style="cursor:pointer;">
+              <rect x="265" y="${y - 46}" width="185" height="26" rx="13" fill="${meta.lightBg}" stroke="${meta.color}" stroke-width="1" />
+              <text x="278" y="${y - 29}" font-size="11" font-weight="600" fill="${meta.deepColor}">${meta.code.toUpperCase()} · ${avg}/10 · ${shortText(p.title || meta.label, 14)}</text>
+            </g>
+
+            <!-- Year 1 Station -->
+            <g class="station-node" onclick="selectMapStation(${i}, 'year1')">
+              <circle cx="${xY1}" cy="${y}" r="11" fill="#FFFFFF" stroke="${meta.color}" stroke-width="4" />
+              <text x="${xY1}" y="${y + 28}" text-anchor="middle" font-size="11" font-weight="600" fill="${meta.deepColor}">Year 1</text>
+              <text x="${xY1}" y="${y + 44}" text-anchor="middle" font-size="11" fill="#231815">${shortText(p.year1, 18)}</text>
+            </g>
+
+            <!-- Year 3 Station -->
+            <g class="station-node" onclick="selectMapStation(${i}, 'year3')">
+              <circle cx="${xY3}" cy="${y}" r="12" fill="#FFFFFF" stroke="${meta.color}" stroke-width="4" />
+              <text x="${xY3}" y="${y + 28}" text-anchor="middle" font-size="11" font-weight="600" fill="${meta.deepColor}">Year 3</text>
+              <text x="${xY3}" y="${y + 44}" text-anchor="middle" font-size="11" fill="#231815">${shortText(p.year3, 18)}</text>
+            </g>
+
+            <!-- Year 5 Terminal Station -->
+            <g class="station-node" onclick="selectMapStation(${i}, 'year5')">
+              <circle cx="${xY5}" cy="${y}" r="16" fill="${meta.color}" stroke="#FFFFFF" stroke-width="4" />
+              <circle cx="${xY5}" cy="${y}" r="5" fill="#FAF9F6" />
+              <text x="${xY5}" y="${y + 32}" text-anchor="middle" font-size="11" font-weight="700" fill="${meta.deepColor}">Year 5</text>
+              <text x="${xY5}" y="${y + 48}" text-anchor="middle" font-size="11" fill="#231815">${shortText(p.year5, 18)}</text>
+            </g>
+          </g>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 920 530" class="w-full h-auto" style="font-family: 'Plus Jakarta Sans', 'Anuphan', 'Noto Sans Thai', sans-serif;">
+          <!-- Subtle Column Guides -->
+          <line x1="${xY1}" y1="45" x2="${xY1}" y2="495" stroke="#E6E0DB" stroke-dasharray="4 6" stroke-width="1" />
+          <line x1="${xY3}" y1="45" x2="${xY3}" y2="495" stroke="#E6E0DB" stroke-dasharray="4 6" stroke-width="1" />
+          <line x1="${xY5}" y1="45" x2="${xY5}" y2="495" stroke="#E6E0DB" stroke-dasharray="4 6" stroke-width="1" />
+
+          <text x="${xY1}" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#746A67" letter-spacing="0.08em">YEAR 1</text>
+          <text x="${xY3}" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#746A67" letter-spacing="0.08em">YEAR 3</text>
+          <text x="${xY5}" y="30" text-anchor="middle" font-size="11" font-weight="600" fill="#746A67" letter-spacing="0.08em">YEAR 5</text>
+
+          ${routes}
+
+          <!-- Origin Hub -->
+          <g>
+            <rect x="24" y="218" width="130" height="94" rx="26" fill="#231815" />
+            <circle cx="${xStart}" cy="265" r="7" fill="#F5EFC6" stroke="#231815" stroke-width="3" />
+            <text x="89" y="260" text-anchor="middle" font-size="14" font-weight="600" fill="#FAF9F6">ตัวคุณวันนี้</text>
+            <text x="89" y="282" text-anchor="middle" font-size="11" fill="#A5BCD6">จุดเริ่มต้น</text>
+          </g>
+        </svg>
+      `;
+
+      renderMapDetail();
+    }
+
+    function copySummary() {
+      const lines = ['Odyssey Plan — 5-Year Life Atlas', '================================', ''];
+      plans.forEach((p, i) => {
+        const meta = PLAN_META[i];
+        lines.push(`${meta.code}: ${meta.label}`);
+        lines.push(`ชื่อแผน: ${p.title || '-'}`);
+        lines.push(`สรุป: ${p.summary || '-'}`);
+        lines.push(`กิจวัตร: ${p.routine || '-'}`);
+        lines.push(`• Year 1: ${p.year1 || '-'}`);
+        lines.push(`• Year 3: ${p.year3 || '-'}`);
+        lines.push(`• Year 5: ${p.year5 || '-'}`);
+        lines.push(`คำถามที่ต้องพิสูจน์: ${p.questions || '-'}`);
+        lines.push(`คะแนน: ความชอบ ${p.love}/10 | ความมั่นใจ ${p.confidence}/10 | ความพร้อม ${p.resources}/10`);
+        lines.push('');
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกสรุปเรียบร้อยแล้ว');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาลองอีกครั้ง');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmReset() {
+      plans = createEmptyPlans();
+      lastSynthesis = null;
+      document.getElementById('ai-synthesis-result').classList.add('hidden');
+      saveState();
+      closeResetModal();
+      currentPlanIndex = 0;
+      renderEditor();
+      showView('editor-view');
+      showToast('ล้างข้อมูลเรียบร้อยแล้ว');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initChips();
+      showView('landing-view');
+    });
+  </script>
+</body>
+</html>

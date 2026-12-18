@@ -1,0 +1,13 @@
+{
+  "name": "odyssey-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Odyssey Plan — 5-Year Life Atlas (static site + Vercel serverless functions)",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
